@@ -8,12 +8,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 COPY pyproject.toml README.md ./
 COPY src ./src
+# A imagem base da Lambda (Amazon Linux) não traz shadow-utils; usamos UID/GID
+# numéricos em vez de groupadd/useradd para manter o container non-root.
 RUN pip install --no-cache-dir ".[aws]" \
-    && groupadd --system app \
-    && useradd --system --gid app --home-dir /tmp app \
-    && chown -R app:app /var/task /tmp
+    && chown -R 10001:10001 /var/task /tmp
 
 # Roda como não-root também no container da Lambda.
-USER app
+USER 10001:10001
 
 CMD ["aws_serverless_api.main.handler"]

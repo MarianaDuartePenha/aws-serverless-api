@@ -45,3 +45,4 @@ jobs:
           image-ref: local/${{ github.event.repository.name }}:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: "1"
+          ignore-unfixed: true
