@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY pyproject.toml README.md ./
 COPY src ./src
 # Atualiza os pacotes do Amazon Linux para receber correções de segurança da base.
-RUN dnf -y upgrade \
+RUN dnf -y --releasever=latest upgrade \
     && dnf clean all
 
 # A imagem base da Lambda (Amazon Linux) não traz shadow-utils; usamos UID/GID
